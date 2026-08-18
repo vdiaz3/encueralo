@@ -1,0 +1,7 @@
+.env
+data/
+base_videos/
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,60 @@
+# Spec de DigitalOcean App Platform.
+# Deploy:  doctl apps create --spec .do/app.yaml
+# Update:  doctl apps update <APP_ID> --spec .do/app.yaml
+#
+# Los valores REALES (SECRET) NO van aquí: se cargan en el panel de DO
+# (Settings -> App-Level Environment Variables) o con --env. Este archivo
+# solo declara la forma; los secretos quedan cifrados en DO, nunca en git.
+
+name: cueros-app            # <-- cámbialo por el nombre final del proyecto
+region: nyc
+
+services:
+  - name: web
+    dockerfile_path: faceswap-app/Dockerfile
+    source_dir: faceswap-app
+    github:
+      repo: TU_USUARIO/TU_REPO      # <-- PLACEHOLDER: repo de GitHub conectado a DO
+      branch: main
+      deploy_on_push: true
+    http_port: 8000
+    instance_count: 1
+    instance_size_slug: basic-xxs   # 512MB/1vCPU: la API es liviana, la GPU va en RunPod
+    health_check:
+      http_path: /api/videos
+    routes:
+      - path: /
+
+    envs:
+      # ---- No secretos ----
+      - key: GPU_BACKEND
+        value: runpod
+      - key: SPACES_REGION
+        value: nyc3
+      - key: SPACES_ENDPOINT
+        value: https://nyc3.digitaloceanspaces.com
+      - key: UPLOAD_TTL_MINUTES
+        value: "60"
+      - key: OUTPUT_TTL_MINUTES
+        value: "30"
+      - key: DELETE_ON_DOWNLOAD
+        value: "1"
+      - key: DATABASE_PATH
+        value: /data/app.db          # ver nota sobre persistencia abajo
+
+      # ---- Secretos: define el VALOR en el panel de DO, no aquí ----
+      - key: RUNPOD_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: RUNPOD_ENDPOINT_ID
+        scope: RUN_TIME
+        type: SECRET
+      - key: SPACES_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: SPACES_SECRET
+        scope: RUN_TIME
+        type: SECRET
+      - key: SPACES_BUCKET
+        scope: RUN_TIME
+        type: SECRET

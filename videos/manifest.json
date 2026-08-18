@@ -1,0 +1,24 @@
+{
+  "videos": [
+    {
+      "id": "baile",
+      "title": "Baile",
+      "thumb_url": "/media/baile/thumb.jpg"
+    },
+    {
+      "id": "concierto",
+      "title": "Concierto",
+      "thumb_url": "/media/concierto/thumb.jpg"
+    },
+    {
+      "id": "fiesta",
+      "title": "Fiesta",
+      "thumb_url": "/media/fiesta/thumb.jpg"
+    },
+    {
+      "id": "urbano",
+      "title": "Urbano",
+      "thumb_url": "/media/urbano/thumb.jpg"
+    }
+  ]
+}
