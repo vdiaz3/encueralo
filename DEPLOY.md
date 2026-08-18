@@ -61,13 +61,14 @@ Ver `runpod/README.md`. Resumen:
 
 ## Pieza 3 — Dominio en Cloudflare
 
+Dominio: **cueros.app** (registrado y con los nameservers apuntando a Cloudflare).
 Una vez tengas la URL `*.ondigitalocean.app`:
 
-1. En DO App Platform -> Settings -> Domains -> añade tu dominio.
+1. En DO App Platform -> Settings -> Domains -> añade `cueros.app`.
    DO te dará un registro **CNAME** (o ALIAS) objetivo.
-2. En Cloudflare -> DNS del dominio:
-   - `CNAME  @  ->  <tu-app>.ondigitalocean.app`  (o el target que dé DO)
-   - `CNAME  www -> <tu-app>.ondigitalocean.app`
+2. En Cloudflare -> DNS de cueros.app:
+   - `CNAME  @    ->  <tu-app>.ondigitalocean.app`  (o el target que dé DO)
+   - `CNAME  www  ->  <tu-app>.ondigitalocean.app`
    - Proxy (nube naranja) **activado** para tener SSL de Cloudflare + WAF.
 3. SSL/TLS mode en Cloudflare: **Full (strict)**.
 

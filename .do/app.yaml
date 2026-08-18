@@ -6,15 +6,14 @@
 # (Settings -> App-Level Environment Variables) o con --env. Este archivo
 # solo declara la forma; los secretos quedan cifrados en DO, nunca en git.
 
-name: cueros-app            # <-- cámbialo por el nombre final del proyecto
+name: cueros-app
 region: nyc
 
 services:
   - name: web
-    dockerfile_path: faceswap-app/Dockerfile
-    source_dir: faceswap-app
+    dockerfile_path: Dockerfile
     github:
-      repo: TU_USUARIO/TU_REPO      # <-- PLACEHOLDER: repo de GitHub conectado a DO
+      repo: vdiaz3/encueralo         # repo actual; si lo renombras en GitHub, actualiza esta línea
       branch: main
       deploy_on_push: true
     http_port: 8000
